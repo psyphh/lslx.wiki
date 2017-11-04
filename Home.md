@@ -19,7 +19,7 @@ r6_lslx$summarize(selector)
 ```
 
 # Installation
-To install the CRAN version, just simply type
+To install the [CRAN](https://cran.r-project.org/web/packages/lslx/index.html) version, just simply type
 ``` r
 install.packages("lslx", dependencies = TRUE)
 ```
