@@ -1,5 +1,5 @@
 ## Installation
-To install the [CRAN](https://cran.r-project.org/web/packages/lslx/index.html) version, just simply type
+To install the [CRAN](https://CRAN.R-project.org/package=lslx) version, just simply type
 ``` r
 install.packages("lslx", dependencies = TRUE)
 ```
