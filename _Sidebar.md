@@ -1,4 +1,5 @@
 [Home](https://github.com/psyphh/lslx/wiki)   
+[CRAN](https://CRAN.R-project.org/package=lslx)  
 [Features](https://github.com/psyphh/lslx/wiki/Features)  
 [Tutorial](https://github.com/psyphh/lslx/wiki/Tutorial)  
 [Bug Reporting](https://github.com/psyphh/lslx/issues)
