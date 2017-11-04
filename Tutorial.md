@@ -3,21 +3,16 @@ To install the [CRAN](https://cran.r-project.org/web/packages/lslx/index.html) v
 ``` r
 install.packages("lslx", dependencies = TRUE)
 ```
-
-## Usage
-`lslx` is an R6ClassGenerator for constructing an `lslx` object that has methods for fitting semi-confirmatory SEM. In a simplest case, the use of `lslx` involves three major steps
-1. Initialize a new `lslx` object by specifying a model and importing a data set.
+To install development versions, please type
 ``` r
-r6_lslx <- lslx$new(model, data)
+devtools::install_github("psyphh/lslx", 
+                          force = TRUE, 
+                          dependencies = TRUE,
+                          build_vignettes = TRUE)
 ```
-2. Fit the specified model to the imported data with specified fitting control.
-``` r
-r6_lslx$fit(penalty_method, lambda_grid, delta_grid)
-```
-3. Summarize the fitting results with specified selector.
-``` r
-r6_lslx$summarize(selector)
-```
+If you have not install package `devtools` before, please install `devtools` first.
+For Win users, `Rtools` (https://cran.r-project.org/bin/windows/Rtools/) is required.
+For Mac OS users, development tools such as `Xcode` should be installed.
 
 ## Learning via Vignettes
 Users can learn how to use **lslx** by examples via the build-in vignettes.
