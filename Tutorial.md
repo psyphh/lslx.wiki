@@ -4,7 +4,7 @@ To install the [CRAN](https://cran.r-project.org/web/packages/lslx/index.html) v
 install.packages("lslx", dependencies = TRUE)
 ```
 
-## Learn by Examples via Vignettes
+## Learning via Vignettes
 Users can learn how to use **lslx** by examples via the build-in vignettes.
 * [regression analysis with lasso penalty](https://cran.r-project.org/web/packages/lslx/vignettes/regression-analysis.html)
 * [semi-confirmatory factor analysis](https://cran.r-project.org/web/packages/lslx/vignettes/factor-analysis.html)
