@@ -1,13 +1,22 @@
+The features of **lslx** are summarized as follows without reference. For details of these features, please see the **lslx** package [document](https://cran.r-project.org/web/packages/lslx/lslx.pdf) 
 ## Modeling Capacity
-**lslx** adopts RAM (reticular action model; McArdle & McDonald, 1984<<doi:10.1111/j.2044-8317.1984.tb00802.x>>) as model formulation and hence relationships among observed response and latent factors can be flexibly specified.
+**lslx** adopts reticular action model) as model formulation.
+
+**lslx** uses an intuitive and flexible model syntax that is highly motivated by **lavaan**.
 
 **lslx** supports multi-group analysis with additional feature that each model coefficient is decomposed into a reference component and increment component.
 
 ## Estimation Criterion
-**lslx** implements a penalized maximum likelihood (ML) loss function with lasso (Tibshirani, 1996 <<doi: 10.1111/j.1467-9868.2011.00771.x>>) or minimax concave penalty (MCP; Zhang, 2010 <<doi: 10.1214/09-AOS729>>).
+**lslx** implements a maximum likelihood (ML) loss function with lasso or minimax concave penalty.
+
+**lslx** can flexibly set each coefficient as free, fixed, or penalized.
 
 ## Optimization Algorithm
+**lslx** minimizes the undifferentiable estimation via a modified **glmnet** algorithm.
 
-## Missing Data
+**lslx** can efficiently solve the optimization problem by a core written by **Rcpp** and **RcppEigen**.
 
-## Statistical Inference
+## Statistical Inference and Missing Data
+**lslx** can make robust inference based on sandwich standard error and mean-adjusted statistic.
+
+**lslx** can implement a robust two-step method with auxiliary variables for missing data and make asymptotically valid inference under missing at random (MAR).
