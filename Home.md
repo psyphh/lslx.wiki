@@ -19,3 +19,10 @@ r6_lslx$summarize(selector)
 ```
 
 # Installation
+To install the CRAN version, please type
+``` r
+install.packages("lslx", dependencies = TRUE)
+```
+
+# Bug Reporting
+If you find any bug, please post it on https://github.com/psyphh/lslx/issues.
