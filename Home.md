@@ -23,7 +23,6 @@ To install the CRAN version, just simply type
 ``` r
 install.packages("lslx", dependencies = TRUE)
 ```
-For details of installation, please see [installation](https://github.com/psyphh/lslx/wiki/Installation).
 
 # Bug Reporting
 If you find any bug, please post it on [issue](https://github.com/psyphh/lslx/issues).
