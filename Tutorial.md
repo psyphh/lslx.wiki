@@ -3,7 +3,7 @@ To install the [CRAN](https://cran.r-project.org/web/packages/lslx/index.html) v
 ``` r
 install.packages("lslx", dependencies = TRUE)
 ```
-You can also install the newest development version via
+You can also install the newest development version on [GitHub](https://github.com/psyphh/lslx) via
 ``` r
 devtools::install_github("psyphh/lslx", 
                           force = TRUE, 
