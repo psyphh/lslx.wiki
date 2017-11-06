@@ -1,6 +1,3 @@
-Comparison with lsl Package
-================
-
 **lsl** is an old package for fitting semi-confirmatory structural equation modeling (SEM) via penalized likelihood (PL). It implements a expectation-conditional maximization (ECM) algorithm to optimize penalized criteria. **lsl** can be seen as a predecessor of **lslx**. However, the interface and functionality of **lslx** are much improved.
 
 In this document, we try to compare the fitting results made by **lslx** and **lsl**. Since the two packages target the same optimization problem, their results should be quite similar. Our experiments show that
