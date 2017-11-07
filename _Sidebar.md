@@ -1,5 +1,5 @@
 [Home](https://github.com/psyphh/lslx/wiki)   
-[Package Features](https://github.com/psyphh/lslx/wiki/Package-Features)  
+[Features](https://github.com/psyphh/lslx/wiki/Features)  
 [Tutorial](https://github.com/psyphh/lslx/wiki/Tutorial)  
 [Bug Reporting](https://github.com/psyphh/lslx/issues)  
 [Version History](https://github.com/psyphh/lslx/wiki/Version-History)  
