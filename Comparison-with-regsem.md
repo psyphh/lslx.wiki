@@ -276,7 +276,7 @@ rc_sem$summarize(type = "individual")[, "bic optimal", drop = FALSE]
     nu[8,1]       5.5270764
     nu[9,1]       5.3741233
 
-The objective function value and estimate made by **lsl** is consistent with **lslx**, which further supports that solution of **regsem** can be further improved.
+The objective function value and estimate made by **lsl** is consistent with **lslx**, which further supports that solution of **regsem** can be further improved. Note that **lslx** and **lsl** implement totally different type of algorithms for optimization. The obtained consistent result cannot be attributed to the similarity of algorithms.
 
 ### Computation Time
 
@@ -312,7 +312,7 @@ microbenchmark::microbenchmark(
 
     Unit: milliseconds
              expr       min        lq      mean    median        uq        max neval
-       fun_lslx()  15.46329  16.07191  20.22816  16.36088  19.58338   47.18045    10
-     fun_regsem() 354.64557 355.93238 490.59518 359.13437 364.04981 1668.19680    10
+       fun_lslx()  15.77929  16.31525  20.03763  16.62127  17.51532   47.86875    10
+     fun_regsem() 352.47688 356.97771 495.03706 364.32741 377.61534 1669.37825    10
 
 We can see that **lslx** is about 20 times faster than **regsem**.
