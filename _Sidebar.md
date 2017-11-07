@@ -2,5 +2,5 @@
 [Package Features](https://github.com/psyphh/lslx/wiki/Package-Features)  
 [Tutorial](https://github.com/psyphh/lslx/wiki/Tutorial)  
 [Bug Reporting](https://github.com/psyphh/lslx/issues)  
-[Version History](https://github.com/psyphh/lslx/wiki/Version-History)  
 [CRAN Repository](https://CRAN.R-project.org/package=lslx)  
+[Version History](https://github.com/psyphh/lslx/wiki/Version-History)  
