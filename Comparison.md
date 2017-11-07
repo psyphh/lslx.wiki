@@ -5,7 +5,7 @@ The details of the comparison can be found in the following documents:
 * [comparison with lsl](https://github.com/psyphh/lslx/wiki/Comparison-with-lsl)
 * [comparison with regsem](https://github.com/psyphh/lslx/wiki/Comparison-with-regsem)
 
-Under our preliminary experiments, we find that 
+Based on our preliminary experiments, we find that 
 * **lslx** (0.6.0) and **lsl** (0.5.6) can yield numerically the same result;
 * **regsem** (0.9.2) may not find a optimal solution;
 * **lslx** (0.6.0) is most efficient with respect to computation time.
