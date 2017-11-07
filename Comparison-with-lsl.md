@@ -1,14 +1,24 @@
-**lsl** is an old package for fitting semi-confirmatory structural equation modeling (SEM) via penalized likelihood (PL). It implements a expectation-conditional maximization (ECM) algorithm to optimize penalized criteria. **lsl** can be also seen as a predecessor of **lslx**. However, the interface and functionality of **lslx** are much improved.
+[**lsl**](https://CRAN.R-project.org/package=lsl) is an old package for fitting semi-confirmatory structural equation modeling (SEM) via penalized likelihood (PL). It implements a expectation-conditional maximization (ECM) algorithm to optimize penalized criteria. **lsl** can be also seen as a predecessor of **lslx**. However, the interface and functionality of **lslx** are much improved.
 
-In this document, we try to compare the fitting results made by **lslx** and **lsl** for semi-confirmatory factor analysis. The data of Holzinger and Swineford (1939) is used. Since the two packages target the same optimization problem, their results should be quite similar. Our experiments show that
+In this document, we try to compare the fitting results made by **lslx** and **lsl**. The fisr example in **lsl** is used, which fits a semi-confirmatory factor analysis model to the data of Holzinger and Swineford (1939) is used. Since the two packages target the same optimization problem, their results should be quite similar. Our experiments show that
 
 -   **lslx** and **lsl** yield numerically the same results;
 
 -   **lslx** is much faster than **lsl**.
 
+Note that our comparison is made based on the following versions of packages. The comparison result can be different if other versions are used.
+
+``` r
+packageVersion("lslx"); packageVersion("lsl")
+```
+
+    [1] '0.6.0.9001'
+
+    [1] '0.5.6'
+
 ### Syntax for Analysis
 
-We first compare the syntax of **lslx** and **lsl** for conducting semi-confirmatory factor analysis. The code of **lslx** is
+We first compare the code syntax of **lslx** and **regsem** by using the first example in **lsl**. The code of **lslx** is
 
 ``` r
 library(lslx)
@@ -196,8 +206,8 @@ microbenchmark::microbenchmark(
 ```
 
     Unit: milliseconds
-           expr        min         lq       mean     median         uq      max neval
-     fun_lslx()   86.70705   88.70584   92.54614   89.81954   91.47372  116.173    10
-      fun_lsl() 8281.35622 8543.22459 8578.96189 8589.94671 8740.74770 8821.658    10
+           expr        min         lq      mean    median        uq        max neval
+     fun_lslx()   87.56501   89.34336  101.7538  101.8046  110.4796   122.0431    10
+      fun_lsl() 8378.78107 8403.08391 9052.4739 8813.4506 9684.5944 10209.2615    10
 
 We can see that **lslx** is about 80 times faster than **lsl**. The improvement of **lslx** over **lsl** can be mainly credited to the hidden `C++` code written via **Rcpp** and **RcppEigen**.
