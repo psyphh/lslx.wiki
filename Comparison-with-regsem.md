@@ -3,7 +3,7 @@
 In this document, we try to compare the fitting results made by **lslx** and **regsem**. The example in **regsem** is adopted, which fits the data of Holzinger and Swineford (1939) by a one-factor model. Our experiment shows that
 
 -   **lslx** and **regsem** yield different results;
--   **lslx** is 25 times faster than **regsem**.
+-   **lslx** is about 25 times faster than **regsem**.
 
 Since the results of **lslx** and **regsem** are inconsistent, [**lsl**](https://CRAN.R-project.org/package=lsl) is also used to fit the data. We found that **lslx** and **lsl** yield numerically the same results. By the fact that the objective function values made by **lslx** and **lsl** are smaller then that made by **regsem**, we suspect that the current version of **regsem** (0.9.2) may not find an optimal solution.
 
@@ -158,7 +158,7 @@ r6_lslx$extract_numerical_condition()["objective_value"]
 
     [1] 1.374234
 
-It seems that the **regsem** doesn't find an optimal solution. The optimality of fitting result of **lslx** can be justified by the sub-gradient of objective function
+By the fact that the objective value made by **regsem** is larger than that made by **lslx** It seems that the **regsem** doesn't find an optimal solution. We can also justify the optimality of fitting result of **lslx** by the sub-gradient of objective function
 
 ``` r
 r6_lslx$extract_objective_gradient()
@@ -196,7 +196,33 @@ r6_lslx$extract_objective_gradient()
 
 Note that the largest element in the sub-gradient is for coefficient `x1<-f1|G`, which is a fixed coefficient and hence it is larger than our specified convergence criterion.
 
-We also fit the model to data via **lsl**, a predecessor of **lslx**.
+The coefficient estimates yielded by **lslx** and **regsem** are
+
+``` r
+r6_lslx$extract_coefficient()
+```
+
+      x1<-1|G   x2<-1|G   x3<-1|G   x4<-1|G   x5<-1|G   x6<-1|G   x7<-1|G   x8<-1|G   x9<-1|G  x1<-f1|G 
+    4.9357697 6.0880399 2.2504153 3.0609081 4.3405316 2.1855719 4.1859021 5.5270764 5.3741233 1.0000000 
+     x2<-f1|G  x3<-f1|G  x4<-f1|G  x5<-f1|G  x6<-f1|G  x7<-f1|G  x8<-f1|G  x9<-f1|G f1<->f1|G x1<->x1|G 
+    0.0000000 0.0000000 1.9942417 2.2140809 1.8372766 0.0000000 0.0000000 0.1043953 0.2474084 1.1357065 
+    x2<->x2|G x3<->x3|G x4<->x4|G x5<->x5|G x6<->x6|G x7<->x7|G x8<->x8|G x9<->x9|G 
+    1.3818839 1.2749649 0.3666130 0.4468876 0.3612504 1.1832395 1.0220828 0.9919392 
+
+``` r
+fit_regsem$coefficients
+```
+
+      f -> x2 f -> x3 f -> x4 f -> x5 f -> x6 f -> x7 f -> x8 f -> x9 1 -> x1 1 -> x2 1 -> x3 1 -> x4
+    1   0.335   0.327   1.726     1.9   1.601   0.234   0.257   0.448   4.936   6.088    2.25   3.061
+      1 -> x5 1 -> x6 1 -> x7 1 -> x8 1 -> x9 x1 ~~ x1 x2 ~~ x2 x3 ~~ x3 x4 ~~ x4 x5 ~~ x5 x6 ~~ x6
+    1   4.341   2.186   4.186   5.527   5.374    1.104    1.323     1.22    0.374    0.477    0.356
+      x7 ~~ x7 x8 ~~ x8 x9 ~~ x9 f ~~ f
+    1    1.152    0.988    0.929  0.328
+
+We can observe that the estimates are quite different.
+
+As a double check, we also fit the model to data via **lsl**, a predecessor of **lslx**.
 
 ``` r
 library(lsl)
@@ -215,7 +241,40 @@ rc_sem$summarize(type = "overall")["dpl", "bic optimal"]
 
     [1] 1.246392
 
-The objective function value made by **lsl** is consistent with **lslx**, which further supports that **regsem** doesn't find an optimal solution.
+``` r
+rc_sem$summarize(type = "individual")[, "bic optimal", drop = FALSE]
+```
+
+                bic optimal
+    lambda[2,1]   0.0000000
+    lambda[3,1]   0.0000000
+    lambda[4,1]   1.9975814
+    lambda[5,1]   2.2178113
+    lambda[6,1]   1.8401894
+    lambda[7,1]   0.0000000
+    lambda[8,1]   0.0000000
+    lambda[9,1]   0.1016986
+    psi[1,1]      1.1394471
+    psi[2,2]      1.3863898
+    psi[3,3]      1.2791144
+    psi[4,4]      0.3677369
+    psi[5,5]      0.4481618
+    psi[6,6]      0.3623881
+    psi[7,7]      1.1870833
+    psi[8,8]      1.0253894
+    psi[9,9]      0.9955782
+    phi[1,1]      0.2474556
+    nu[1,1]       4.9357697
+    nu[2,1]       6.0880399
+    nu[3,1]       2.2504153
+    nu[4,1]       3.0609081
+    nu[5,1]       4.3405316
+    nu[6,1]       2.1855719
+    nu[7,1]       4.1859021
+    nu[8,1]       5.5270764
+    nu[9,1]       5.3741233
+
+The objective function value and estimate made by **lsl** is consistent with **lslx**, which further supports that **regsem** doesn't find an optimal solution.
 
 ### Computation Time
 
@@ -248,8 +307,8 @@ microbenchmark::microbenchmark(
 ```
 
     Unit: milliseconds
-             expr       min        lq      mean    median        uq        max neval
-       fun_lslx()  15.20576  16.00089  19.45232  16.40175  17.66768   45.32641    10
-     fun_regsem() 445.30190 447.37692 588.95866 455.16413 460.12672 1797.09292    10
+             expr      min        lq      mean    median        uq        max neval
+       fun_lslx()  15.6938  15.83849  19.67153  16.43579  17.72058   47.52617    10
+     fun_regsem() 441.1595 444.43543 585.77026 448.62936 450.15492 1828.84815    10
 
 We can see that **lslx** is about 25 times faster than **regsem**.
