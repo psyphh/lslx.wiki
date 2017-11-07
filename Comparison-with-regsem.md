@@ -2,10 +2,10 @@
 
 In this document, we try to compare the fitting results made by **lslx** and **regsem**. The example in **regsem** is adopted, which fits the data of Holzinger and Swineford (1939) by a one-factor model. Our experiment shows that
 
--   **lslx** and **regsem** yield different results;
--   **lslx** is about 25 times faster than **regsem**.
+-   **lslx** and **regsem** yield slightly different results;
+-   **lslx** is about 20 times faster than **regsem**.
 
-Since the results of **lslx** and **regsem** are inconsistent, [**lsl**](https://CRAN.R-project.org/package=lsl) is also used to fit the data. We found that **lslx** and **lsl** yield numerically the same results. By the fact that the objective function values made by **lslx** and **lsl** are smaller then that made by **regsem**, we suspect that the current version of **regsem** (0.9.2) may not find an optimal solution.
+Since the results of **lslx** and **regsem** are inconsistent, [**lsl**](https://CRAN.R-project.org/package=lsl) is also used to fit the data. We found that **lslx** and **lsl** yield numerically the same results. By the fact that the objective function values made by **lslx** and **lsl** are smaller then that made by **regsem**, we think that the solution made by current version of **regsem** (0.9.2) can be improved.
 
 Note that our comparison is made based on the following versions of packages. The comparison result can be different if other versions are used.
 
@@ -49,10 +49,12 @@ fit_lavaan <- lavaan::cfa(model = model_lavaan,
                           meanstructure = TRUE)
 
 fit_regsem <- regsem(fit_lavaan, lambda = 0.1, type = "lasso",
-                     pars_pen = c("l1", "l2", "l6", "l7", "l8"))
+                     pars_pen = c("l1", "l2", "l6", "l7", "l8"),
+                     solver = TRUE, quasi = TRUE,
+                     solver.maxit = 100, line.search = TRUE)
 ```
 
-The `regsem()` function uses `lavaan` object as input for further regularized fitting. Hence, model specification in **regsem** relies on **lavaan** syntax, that is attractive for **lavaan** users. `lambda = 0.1` in **regsem** is theoretically equivalent to `lambda = 0.2` in **lslx** (see the discussion in section of Fitting Results). `type = "lasso"` specifies the penalty method and `pars_pen = c("l1", "l2", "l6", "l7", "l8")` specifies which coefficients should be penalized.
+The `regsem()` function uses `lavaan` object as input for further regularized fitting. Hence, model specification in **regsem** relies on **lavaan** syntax, that is attractive for **lavaan** users. `lambda = 0.1` in **regsem** is theoretically equivalent to `lambda = 0.2` in **lslx** (see the discussion in section of Fitting Results). `type = "lasso"` specifies the penalty method and `pars_pen = c("l1", "l2", "l6", "l7", "l8")` specifies which coefficients should be penalized. Other arguments are used for coordinate descent.
 
 ### Fitting Results
 
@@ -71,7 +73,7 @@ r6_lslx$extract_numerical_condition()["objective_value"]
 fit_regsem$optim_fit
 ```
 
-    [1] 0.687117
+    [1] 0.6275818
 
 The function values made by **lslx** and **regsem** seem to be on different scale. We already know the scale of objective function in **lslx**. To understood the interpretation of the objective function value in **regsem**, we first reconduct analysis with `lambda = 0` and see the objective function value and loss function value
 
@@ -139,7 +141,7 @@ Since the regularizer value should equal to the absolute sum of penalized loadin
 regularizer_value / sum_pen_coef
 ```
 
-    [1] 0.09992971
+    [1] 0.09933648
 
 By these examinations, we conclude that the scale of function value in **lslx** is **twice** of the scale of function value in **regsem**, so des the scale of lambda. Therefore, we can compare the objective function values made by **lslx** and **regsem**
 
@@ -156,9 +158,9 @@ r6_lslx$extract_numerical_condition()["objective_value"]
 2 * fit_regsem$optim_fit
 ```
 
-    [1] 1.374234
+    [1] 1.255164
 
-By the fact that the objective value made by **regsem** is larger than that made by **lslx** It seems that the **regsem** doesn't find an optimal solution. We can also justify the optimality of fitting result of **lslx** by the sub-gradient of objective function
+By the fact that the objective value made by **regsem** is larger than that made by **lslx**, it seems that the solution obtained by **regsem** can be further improved. The optimality of **lslx** solution can be checked by the sub-gradient of objective function
 
 ``` r
 r6_lslx$extract_objective_gradient()
@@ -214,13 +216,13 @@ fit_regsem$coefficients
 ```
 
       f -> x2 f -> x3 f -> x4 f -> x5 f -> x6 f -> x7 f -> x8 f -> x9 1 -> x1 1 -> x2 1 -> x3 1 -> x4
-    1   0.335   0.327   1.726     1.9   1.601   0.234   0.257   0.448   4.936   6.088    2.25   3.061
+    1       0       0    1.93   2.124   1.796       0       0   0.074   4.936   6.088    2.25   3.061
       1 -> x5 1 -> x6 1 -> x7 1 -> x8 1 -> x9 x1 ~~ x1 x2 ~~ x2 x3 ~~ x3 x4 ~~ x4 x5 ~~ x5 x6 ~~ x6
-    1   4.341   2.186   4.186   5.527   5.374    1.104    1.323     1.22    0.374    0.477    0.356
+    1   4.341   2.186   4.186   5.527   5.374      1.1    1.318    1.215    0.376    0.481    0.355
       x7 ~~ x7 x8 ~~ x8 x9 ~~ x9 f ~~ f
-    1    1.152    0.988    0.929  0.328
+    1    1.147    0.984    0.926  0.261
 
-We can observe that the estimates are quite different.
+We can observe that the estimates are slightly different.
 
 As a double check, we also fit the model to data via **lsl**, a predecessor of **lslx**.
 
@@ -274,7 +276,7 @@ rc_sem$summarize(type = "individual")[, "bic optimal", drop = FALSE]
     nu[8,1]       5.5270764
     nu[9,1]       5.3741233
 
-The objective function value and estimate made by **lsl** is consistent with **lslx**, which further supports that **regsem** doesn't find an optimal solution.
+The objective function value and estimate made by **lsl** is consistent with **lslx**, which further supports that solution of **regsem** can be further improved.
 
 ### Computation Time
 
@@ -297,7 +299,9 @@ fit_lavaan <- lavaan::cfa(model = model_lavaan,
                           data = lavaan::HolzingerSwineford1939, 
                           meanstructure = TRUE)
 fit_regsem <- regsem(fit_lavaan, lambda = 0.1, type = "lasso",
-                     pars_pen = c("l1", "l2", "l6", "l7", "l8"))
+                     pars_pen = c("l1", "l2", "l6", "l7", "l8"),
+                     solver = TRUE, quasi = TRUE,
+                     solver.maxit = 100, line.search = TRUE)
 }
 
 microbenchmark::microbenchmark(
@@ -307,8 +311,8 @@ microbenchmark::microbenchmark(
 ```
 
     Unit: milliseconds
-             expr      min        lq      mean    median        uq        max neval
-       fun_lslx()  15.6938  15.83849  19.67153  16.43579  17.72058   47.52617    10
-     fun_regsem() 441.1595 444.43543 585.77026 448.62936 450.15492 1828.84815    10
+             expr       min        lq      mean    median        uq        max neval
+       fun_lslx()  15.46329  16.07191  20.22816  16.36088  19.58338   47.18045    10
+     fun_regsem() 354.64557 355.93238 490.59518 359.13437 364.04981 1668.19680    10
 
-We can see that **lslx** is about 25 times faster than **regsem**.
+We can see that **lslx** is about 20 times faster than **regsem**.
