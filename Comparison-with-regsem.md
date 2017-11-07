@@ -1,9 +1,12 @@
+Comparison with regsem Package
+================
+
 [**regsem**](https://CRAN.R-project.org/package=regsem) is a package for fitting regularized structural equation modeling. It can also implements lasso penalty to obtain sparse estimate.
 
 In this document, we try to compare the fitting results made by **lslx** and **regsem**. The example in **regsem** is adopted, which fits the data of Holzinger and Swineford (1939) by a one-factor model. Our experiment shows that
 
 -   **lslx** and **regsem** yield different results;
--   **lslx** is much faster than **regsem**.
+-   **lslx** is 25 times faster than **regsem**.
 
 Since the results of **lslx** and **regsem** are inconsistent, [**lsl**](https://CRAN.R-project.org/package=lsl) is also used to fit the data. We found that **lslx** and **lsl** yield numerically the same results. By the fact that the objective function values made by **lslx** and **lsl** are smaller then that made by **regsem**, we suspect that the current version of **regsem** (0.9.2) may not find an optimal solution.
 
@@ -13,7 +16,7 @@ Note that our comparison is made based on the following versions of packages. Th
 packageVersion("lslx"); packageVersion("regsem"); packageVersion("lsl")
 ```
 
-    [1] '0.6.0.9001'
+    [1] '0.6.0'
 
     [1] '0.9.2'
 
@@ -249,7 +252,7 @@ microbenchmark::microbenchmark(
 
     Unit: milliseconds
              expr       min        lq      mean    median        uq        max neval
-       fun_lslx()  15.85677  17.95209  22.33925  19.44498  21.09235   52.67666    10
-     fun_regsem() 455.29240 465.27956 659.62345 480.19648 538.11813 2113.95057    10
+       fun_lslx()  15.20576  16.00089  19.45232  16.40175  17.66768   45.32641    10
+     fun_regsem() 445.30190 447.37692 588.95866 455.16413 460.12672 1797.09292    10
 
 We can see that **lslx** is about 25 times faster than **regsem**.
