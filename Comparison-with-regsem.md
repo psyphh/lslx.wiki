@@ -1,6 +1,3 @@
-Comparison with regsem Package
-================
-
 [**regsem**](https://CRAN.R-project.org/package=regsem) is a package for fitting regularized structural equation modeling. It can also implements lasso penalty to obtain sparse estimate.
 
 In this document, we try to compare the fitting results made by **lslx** and **regsem**. The example in **regsem** is adopted, which fits the data of Holzinger and Swineford (1939) by a one-factor model. Our experiment shows that
