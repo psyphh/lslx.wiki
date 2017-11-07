@@ -12,7 +12,7 @@ Note that our comparison is made based on the following versions of packages. Th
 packageVersion("lslx"); packageVersion("lsl")
 ```
 
-    [1] '0.6.0.9001'
+    [1] '0.6.0'
 
     [1] '0.5.6'
 
@@ -207,7 +207,7 @@ microbenchmark::microbenchmark(
 
     Unit: milliseconds
            expr        min         lq      mean     median        uq       max neval
-     fun_lslx()   88.77473   89.06891  100.4778   98.78422  104.8171  121.2608    10
-      fun_lsl() 8383.30821 8397.49612 8804.6295 8725.12803 9084.1653 9398.5165    10
+     fun_lslx()   86.89023   90.16506   97.7633   93.08068  100.2491  136.6652    10
+      fun_lsl() 8350.51948 8440.20850 8636.4541 8581.21607 8753.8074 9156.7197    10
 
 We can see that **lslx** is about 80 times faster than **lsl**. The improvement of **lslx** over **lsl** can be mainly credited to the hidden `C++` code written via **Rcpp** and **RcppEigen**.
