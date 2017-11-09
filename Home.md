@@ -3,7 +3,7 @@
 
 **lslx** can be also seen as a package for conducting usual SEM with several state-of-art inference methods, including sandwich standard error formula, mean-adjusted likelihood ratio test, and two step method with auxiliary variables for missing data. **lslx** also supports multi-group analysis for evaluating group heterogeneity. For now, the major limitations of **lslx** are that (1) it cannot impose linear or non-linear constraints for coefficients; (2) it cannot make valid inference under clustered or dependent data; and (3) it cannot handle the presence of ordinal responses.
 
-A brief summary of functionality of **lslx** can be found in [feature](https://github.com/psyphh/lslx/wiki/Package-Features). To learn how to use **lslx**, please refer to [tutorial](https://github.com/psyphh/lslx/wiki/Tutorial). A comparison for **lslx**, **lsl**, and **regsem** is described in [comparison](https://github.com/psyphh/lslx/wiki/Comparison).
+A brief summary of functionality of **lslx** can be found in [Package Features](https://github.com/psyphh/lslx/wiki/Package-Features). To learn how to use **lslx**, please refer to [Tutorial](https://github.com/psyphh/lslx/wiki/Tutorial). A simple comparison of packages for SEM with PL, including [**lslx**](https://CRAN.R-project.org/package=lslx), [**lsl**](https://CRAN.R-project.org/package=lsl), and [**regsem**](https://CRAN.R-project.org/package=regsem), is described in [Comparison](https://github.com/psyphh/lslx/wiki/Comparison).
 
 ## Usage
 `lslx` is an R6ClassGenerator for constructing an `lslx` object that has methods for fitting semi-confirmatory SEM. In a simplest case, the use of `lslx` involves three major steps
