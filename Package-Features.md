@@ -8,12 +8,12 @@ The features of **lslx** are summarized as follows without references. For detai
 * **lslx** supports multi-group analysis.
 
 ## Estimation Criterion
-* **lslx** implements a maximum likelihood (ML) loss function with lasso or minimax concave penalty.
+* **lslx** targets a maximum likelihood (ML) loss function with lasso or minimax concave penalty.
 
 * **lslx** can flexibly set each coefficient as free, fixed, or penalized.
 
 ## Optimization Algorithm
-* **lslx** minimizes the undifferentiable estimation via a modified **glmnet** algorithm.
+* **lslx** minimizes the undifferentiable estimation criterion via a modified **glmnet** algorithm.
 
 * **lslx** can efficiently solve the optimization problem by a core written by **Rcpp** and **RcppEigen**.
 
