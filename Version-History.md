@@ -1,4 +1,4 @@
-## ver.0.6.0 (First CRAN Version)
+## ver.0.6.0
 * Release on November 4, 2017
 * Features
   * fits semi-confirmatory SEM via PL with lasso or MCP 
