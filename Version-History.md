@@ -7,3 +7,10 @@
   * multi-group analysis with reference and increment components
 * Issues 
   * waiting for reporting
+
+## Version 0.6.1
+* Release on January 17, 2018
+* New Features
+  * $free_block()/$fix_block()/$penalize_block() methods for FREE/FIX/PENALIZE coefficients in the given block.
+* Issues 
+  * waiting for reporting
