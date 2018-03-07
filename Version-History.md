@@ -1,10 +1,7 @@
-## ver.0.6.0
-* Release on November 4, 2017
-* Features
-  * fits semi-confirmatory SEM via PL with lasso or MCP 
-  * sandwich standard error and mean-adjusted test statistic
-  * two-step method with auxiliary variables for missing data
-  * multi-group analysis with reference and increment components
+## ver.0.6.2
+* Release on March 5, 2018
+* New Features
+  * $print() method for printing lslx object.
 * Issues 
   * waiting for reporting
 
@@ -15,9 +12,12 @@
 * Issues 
   * waiting for reporting
 
-## ver.0.6.2
-* Release on March 5, 2018
-* New Features
-  * $print() method for printing lslx object.
+## ver.0.6.0
+* Release on November 4, 2017
+* Features
+  * fits semi-confirmatory SEM via PL with lasso or MCP 
+  * sandwich standard error and mean-adjusted test statistic
+  * two-step method with auxiliary variables for missing data
+  * multi-group analysis with reference and increment components
 * Issues 
   * waiting for reporting
