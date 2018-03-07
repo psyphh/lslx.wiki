@@ -14,3 +14,10 @@
   * $free_block()/$fix_block()/$penalize_block() methods for FREE/FIX/PENALIZE coefficients in the given block.
 * Issues 
   * waiting for reporting
+
+## ver.0.6.2
+* Release on March 5, 2018
+* New Features
+  * $print() method for printing lslx object.
+* Issues 
+  * waiting for reporting
