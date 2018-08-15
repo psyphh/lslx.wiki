@@ -1,3 +1,11 @@
+## ver.0.6.3
+* Release on August 9, 2018
+* New Features
+  * S3 interface for lslx object, including a wrapper function plsem() and related S3 methods.
+  * support lavaan operators, including "~", "=~", and "~~". 
+* Issues 
+  * waiting for reporting
+
 ## ver.0.6.2
 * Release on March 5, 2018
 * New Features
