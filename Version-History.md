@@ -1,8 +1,13 @@
 ## ver.0.6.3
 * Release on August 9, 2018
 * New Features
-  * S3 interface for lslx object, including a wrapper function plsem() and related S3 methods.
-  * support lavaan operators, including "\~", "=~", and "~~". 
+  * S3 interface for lslx object, including a wrapper function plsem() and related S3 methods
+  * support lavaan operators, including "\~", "=~", and "~~" 
+  * preliminary post-selection inference method
+* Renaming
+  * $plot_fit_indice()/$extract_fit_indice() -> $plot_fit_index()/$extract_fit_index()
+  * $extract_coefficient_matrice() -> $extract_coefficient_matrix()
+  * $extract_expected_fisher()/$extract_observed_fisher() -> $extract_expected_information()/$extract_observed_information()
 * Issues 
   * waiting for reporting
 
