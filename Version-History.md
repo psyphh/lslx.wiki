@@ -3,7 +3,8 @@
 * New Features
   * S3 interface for lslx object, including a wrapper function plsem() and related S3 methods
   * support lavaan operators, including "\~", "=~", and "~~" 
-  * preliminary post-selection inference method
+  * support (preliminary) post-selection inference method
+  * support automatic initialization of lambda_grid and delta_grid
 * Renaming
   * $plot_fit_indice()/$extract_fit_indice() -> $plot_fit_index()/$extract_fit_index()
   * $extract_coefficient_matrice() -> $extract_coefficient_matrix()
