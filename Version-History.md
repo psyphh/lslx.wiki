@@ -1,4 +1,4 @@
-## ver.0.6.4
+## ver.0.6.5
 * Release on April 8, 2019
 * New Features
   * support valid post-selection inference methods in `$test_coefficient()` and `$summarize()` methods, including `polyhedral` and `scheffe` methods
