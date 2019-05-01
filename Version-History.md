@@ -1,4 +1,13 @@
-## ver.0.6.3
+## ver.0.6.4
+* Release on April 8, 2019
+* New Features
+  * support valid post-selection inference methods in `$test_coefficient()` and `$summarize()` methods, including `polyhedral` and `scheffe` methods
+* Restructuring `lslx` Class
+  * Construct `prelslx` as parent class for `lslx`
+* Issues 
+  * waiting for reporting
+
+## ver.0.6.4
 * Release on November 10, 2018
 * New Features
   * support new fitting functions in `$fit()` method, including `uls` (unweighted least squares), `dwls` (diagonally weighted least squares), and `wls` (weighted least squares)
