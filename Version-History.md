@@ -1,8 +1,15 @@
 ## ver.0.6.3
+* Release on November 10, 2018
+* New Features
+  * support new fitting functions in `$fit()` method, including `uls` (unweighted least squares), `dwls` (diagonally weighted least squares), and `wls` (weighted least squares)
+* Issues 
+  * waiting for reporting
+
+## ver.0.6.3
 * Release on August 9, 2018
 * New Features
   * S3 interface for `lslx` object, including a wrapper function `plsem()` and related S3 methods
-  * support basic `lavaan` operators, including `\~`, `=~`, and `~~` 
+  * support basic `lavaan` operators, including `~`, `=~`, and `~~` 
   * support (preliminary) post-selection inference method
   * support automatic initialization of `lambda_grid` and `delta_grid`
 * Syntax Modification
