@@ -8,7 +8,7 @@ The features of **lslx** are summarized as follows without references. For detai
 * **lslx** supports multi-group analysis.
 
 ## Estimation Criterion
-* **lslx** targets a maximum likelihood (ML) or least squares loss function with elastic-net or minimax concave penalty.
+* **lslx** targets a maximum likelihood (ML) or least squares (LS) loss function with elastic-net or minimax concave penalty.
 
 * **lslx** can flexibly set each coefficient as free, fixed, or penalized.
 
