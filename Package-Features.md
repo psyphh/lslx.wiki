@@ -21,3 +21,5 @@ The features of **lslx** are summarized as follows without references. For detai
 * **lslx** can make robust inference based on sandwich standard error and mean-adjusted statistic.
 
 * **lslx** can implement a robust two-step method with auxiliary variables for missing data.
+
+* **lslx** can make valid post selection inferences.
