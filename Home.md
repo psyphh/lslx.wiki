@@ -1,5 +1,5 @@
-Warning!!!
-lslx version 0.6.7 on CRAN has a serious bug. Please use the GitHub version.
+## Warning!!!
+**lslx** version 0.6.7 on CRAN has a serious bug. Please use the GitHub version.
 
 ## What is lslx?
 **lslx** is a package for fitting semi-confirmatory structural equation modeling (SEM) via penalized likelihood (PL) with lasso or minimax concave penalty (MCP) developed by [Huang, Chen, and Weng (2017)](https://doi.org/10.1007/s11336-017-9566-9). In this semi-confirmatory method, an SEM model is distinguished into two parts: a confirmatory part and an exploratory part. The confirmatory part includes all of the freely estimated parameters and fixed parameters that are allowed for theory testing. The exploratory part is composed by a set of penalized parameters describing relationships that cannot be clearly determined by available substantive theory. By implementing a sparsity-inducing penalty and choosing an optimal penalty level, the relationships in the exploratory part can be efficiently determined by the sparsity pattern of these penalized parameters. 
