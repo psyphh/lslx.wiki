@@ -1,3 +1,16 @@
+## ver.0.6.6
+* Release on July 9, 2019
+* New Features
+  * support ordinal data SEM with delta parameterization
+* Issues 
+  * A serious bug for ordinal data with the same response categories. Please use the GitHub version.
+
+## ver.0.6.5
+* Release on May 2, 2019
+* Add accepted JSS paper as long vignette
+* Issues 
+  * waiting for reporting
+
 ## ver.0.6.5
 * Release on April 8, 2019
 * New Features
