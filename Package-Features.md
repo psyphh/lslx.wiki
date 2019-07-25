@@ -7,6 +7,8 @@ The features of **lslx** are summarized as follows without references. For detai
 
 * **lslx** supports multi-group analysis.
 
+* **lslx** can handle both continuous and ordinal data.
+
 ## Estimation Criterion
 * **lslx** targets a maximum likelihood (ML) or least squares (LS) loss function with elastic-net or minimax concave penalty.
 
