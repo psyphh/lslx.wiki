@@ -1,3 +1,12 @@
+## ver.0.6.9
+* Release on October 15, 2019
+* New Features
+  * speed up!!!
+  * support a double regularizer
+* Issues 
+  * waiting for reporting
+
+
 ## ver.0.6.8
 * Release on July 24, 2019
 * The serious bug in ver.0.6.7 is fixed.
